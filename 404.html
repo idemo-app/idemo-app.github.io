@@ -1,79 +1,585 @@
 <!doctype html>
+<!--
+  КОПІЯ index.html. GitHub Pages віддає цей файл на будь-яку адресу, якої
+  немає на сайті, зокрема на посилання на події (idemoapp.com/event/…):
+  з Idemo їх відкриває застосунок, без нього людина бачить головну, а адреса
+  події лишається (у браузерах Instagram/Facebook «Відкрити в браузері»
+  тоді все одно відкриє подію в застосунку).
+  Змінили index.html — скопіюйте сюди: cp index.html 404.html і поверніть цей коментар.
+-->
 <html lang="uk">
+<script>document.documentElement.classList.add("js")</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Idemo — події для українців у Польщі</title>
-<meta name="description" content="Подія в застосунку Idemo: концерти, стендап, театр, кіно й вечірки для українців у Польщі.">
-<!-- Прев'ю в месенджерах. Сторінка одна на всі посилання на події, тож
-     прев'ю загальне — назва й іконка Idemo, без постера конкретної події. -->
+<meta name="description" content="Українські концерти, стендап, кіно й театр у Польщі в одній стрічці на iPhone.">
 <meta property="og:site_name" content="Idemo">
 <meta property="og:title" content="Idemo — події для українців у Польщі">
-<meta property="og:description" content="Відкрийте подію в застосунку Idemo.">
+<meta property="og:description" content="Концерти, стендап, кіно й театр — в одній стрічці.">
 <meta property="og:image" content="https://idemoapp.com/icon.png">
-<!-- Банер Safari «Відкрити / Завантажити» вгорі сторінки. -->
 <meta name="apple-itunes-app" content="app-id=6831377926">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
-<meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="/page.css">
 <style>
-  /* Коротка сторінка по центру: іконка, заголовок, пояснення, кнопка. */
-  .doc { text-align: center; padding-block: 72px 24px; }
-  .doc img { width: 96px; height: 96px; border-radius: 22px; }
-  .doc h1 { font-size: clamp(32px, 6vw, 44px); margin-top: 28px; }
-  .doc p { max-width: 26em; margin: 16px auto 30px; }
+  /* Чорна сцена, білий текст, другий рядок заголовків сірий. Кольору
+     немає, крім самих скріншотів. Шрифт системний: на iPhone це SF. */
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --text: #f5f5f7;
+    --gray: #86868b;
+    --line: rgba(255, 255, 255, .1);
+    --surface: #111113;
+    --raised: #232326;
+    --soft: #c7c7cc;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 19px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  h1, h2 { margin: 0; text-wrap: balance; font-weight: 700; letter-spacing: -.03em; }
+  h1 span, h2 span { display: block; color: var(--gray); }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-left: max(22px, env(safe-area-inset-left, 0px));
+    padding-right: max(22px, env(safe-area-inset-right, 0px));
+  }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .pill { background: var(--text); color: #000; border-radius: 999px; padding: 7px 15px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  .cta { display: inline-flex; align-items: center; gap: 9px; background: var(--text); color: #000; border-radius: 999px; padding: 14px 24px; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform .2s ease; }
+  .cta:hover { transform: scale(1.03); }
+  .cta svg { width: 19px; height: 19px; flex: none; }
+  a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+  /* ---------- iPhone ----------
+     Рамка iPhone 14 Pro з бібліотеки Devices.css v0.2.0 (MIT License,
+     github.com/picturepan2/devices.css), у кольорі графіт. Бібліотека
+     малює телефон 428×868 точок; тут він масштабується через --s, а
+     обгортка .phone займає рівно стільки місця, скільки видно. */
+  .phone { --s: .62; position: relative; width: calc(428px * var(--s)); height: calc(868px * var(--s)); flex: none; }
+  .device { position: absolute; top: 0; left: 0; width: 428px; height: 868px; transform: scale(var(--s)); transform-origin: 0 0; }
+  .device, .device * , .device *::before, .device *::after { box-sizing: border-box; display: block; }
+  .device-frame {
+    position: relative; z-index: 1;
+    width: 428px; height: 868px; padding: 19px;
+    background: #010101;
+    border: 1px solid #4a4a4d;
+    border-radius: 68px;
+    box-shadow: inset 0 0 4px 2px #a1a1a6, inset 0 0 0 6px #3a3a3d, 0 60px 120px -40px rgba(0, 0, 0, .9);
+  }
+  .device-screen { width: 390px; height: 830px; border-radius: 49px; object-fit: cover; object-position: top center; background: #000; }
+  .device-stripe::after, .device-stripe::before { content: ""; position: absolute; left: 0; z-index: 9; width: 100%; height: 7px; border: solid rgba(1, 1, 1, .25); border-width: 0 7px; }
+  .device-stripe::after { top: 85px; }
+  .device-stripe::before { bottom: 85px; }
+  .device-header { position: absolute; z-index: 2; top: 29px; left: 50%; width: 120px; height: 35px; margin-left: -60px; border-radius: 20px; background: #010101; }
+  .device-sensors::after, .device-sensors::before { content: ""; position: absolute; z-index: 3; }
+  .device-sensors::after { top: 30px; left: 50%; width: 74px; height: 33px; margin-left: -60px; border-radius: 17px; background: #010101; }
+  .device-sensors::before { top: 42px; left: 50%; width: 9px; height: 9px; margin-left: 36px; border-radius: 50%; background: radial-gradient(farthest-corner at 20% 20%, #6074bf 0, transparent 40%), radial-gradient(farthest-corner at 80% 80%, #513785 0, #24555e 20%, transparent 50%); box-shadow: 0 0 1px 1px rgba(255, 255, 255, .05); }
+  .device-btns { position: absolute; top: 115px; left: -2px; width: 3px; height: 32px; border-radius: 2px; background: #4a4a4d; }
+  .device-btns::after, .device-btns::before { content: ""; position: absolute; left: 0; width: 3px; height: 62px; border-radius: 2px; background: #4a4a4d; }
+  .device-btns::after { top: 60px; }
+  .device-btns::before { top: 140px; }
+  .device-power { position: absolute; top: 200px; right: -2px; width: 3px; height: 100px; border-radius: 2px; background: #4a4a4d; }
+
+  /* ---------- Перший екран ---------- */
+  .hero { text-align: center; }
+  .hero h1 { font-size: clamp(46px, 8vw, 92px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; margin-top: 90px; }
+  .hero p { color: var(--text); font-size: clamp(19px, 2.2vw, 24px); margin: 26px auto 36px; max-width: 26em; }
+  /* Три телефони: посередині стрічка, по боках дві сторінки концертів,
+     трохи менші й заховані краєм за середній, низ на одній лінії.
+     Розмір усієї трійки задає --k: на компʼютері 1, на вужчих екранах —
+     ширина екрана мінус по 12 точок з боків, поділена на ширину трійки
+     при --k = 1 (792 точки). Ділити довжину на довжину CSS вміє лише
+     через tan(atan2(a, b)) = a / b; старі браузери, що цього не знають,
+     беруть запасне .43. */
+  .trio { --k: 1; position: relative; display: flex; justify-content: center; align-items: flex-end; margin-top: 80px; }
+  /* Низ телефонів тане в чорному, як було з двома телефонами. Проміжні
+     точки роблять перехід плавним, без помітної межі, де він починається.
+     Повністю чорне вже нижче 84%: там ховаються кнопки «Відвідати». */
+  .trio::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 60%; z-index: 3; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .05) 14%, rgba(0, 0, 0, .17) 28%, rgba(0, 0, 0, .37) 42%, rgba(0, 0, 0, .62) 56%, rgba(0, 0, 0, .84) 68%, rgba(0, 0, 0, .97) 78%, var(--bg) 84%); }
+  .trio .phone { --s: calc(.62 * var(--k)); }
+  .trio .phone.mid { --s: calc(.7 * var(--k)); position: relative; z-index: 2; margin-inline: calc(-20px * var(--k)); }
+
+  /* Тонка риска між телефонами й текстом, як розділювачі на apple.com:
+     у ширину тексту сторінки, не на весь екран. */
+  .rule { height: 1px; margin: 32px 0 0; border: 0; background: var(--line); }
+
+  /* Коротко про Idemo перед картками: великий текст, перша думка біла,
+     друга сіра, як на сторінках Apple. */
+  .intro { padding-block: 150px 110px; }
+  .intro p { margin: 0 auto; max-width: 22em; text-align: center; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.22; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .intro span { color: var(--gray); }
+
+  /* ---------- Картки-ілюстрації ----------
+     Пʼять карток в один ряд — звичайна горизонтальна прокрутка з
+     краями. Сам ряд повільно пливе до останньої картки, там плавно
+     сповільнюється й пливе назад до першої, і так по колу. Пальцем і
+     тачпадом його гортає сам браузер, з рідною інерцією. Скрипт лише
+     зсуває прокрутку, коли її ніхто не чіпає. Смуга прокрутки схована.
+     overscroll-behavior-x: none вимикає «пружину» iPhone: ряд упирається
+     в край, а не заїжджає за останню картку в порожнечу. */
+  .rail { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: none; scrollbar-width: none; padding-block: 4px 40px; padding-left: max(22px, env(safe-area-inset-left, 0px), calc((100% - 1036px) / 2)); }
+  .rail::-webkit-scrollbar { display: none; }
+  /* Відступ після останньої картки такий самий, як перед першою; його
+     ставить скрипт (--end), бо відсотки тут рахуються від іншої ширини.
+     will-change — для дробового зсуву, меншого за точку. */
+  .track { display: flex; gap: 20px; width: max-content; padding-right: var(--end, 22px); cursor: grab; user-select: none; -webkit-user-select: none; will-change: transform; }
+  .track.dragging { cursor: grabbing; }
+  .track img { -webkit-user-drag: none; }
+  /* Ширина картки задана саме як width, а не лише як flex-basis: Safari
+     рахує довжину стрічки (width: max-content) за вмістом карток, тобто за
+     текстом в один рядок, і без явної ширини стрічка виходила довшою за
+     самі картки — після останньої лишалась порожнеча. */
+  .card { flex: none; width: min(340px, 76vw); background: var(--surface); border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; }
+  /* position: relative — щоб текст лежав над світлом ілюстрації, яке
+     заходить під нього. */
+  .card-text { position: relative; padding: 2px 26px 30px; }
+  .card h3 { margin: 0; font-size: 23px; line-height: 1.15; font-weight: 700; letter-spacing: -.022em; text-wrap: balance; }
+  .card p { margin: 6px 0 0; color: var(--gray); font-size: 16px; line-height: 1.45; }
+
+  /* ---------- Єдина мова ілюстрацій ----------
+     Кожна ілюстрація збудована за одним рецептом:
+     1. Сцена — квадрат угорі картки. Усі розміри всередині в em від
+        ширини сцени, тож на телефоні вся композиція зменшується разом,
+        а не розсипається.
+     2. Світло — розмитий постер події, про яку картка, як тло сторінки
+        події в самому застосунку. Колір щоразу свій, рецепт той самий.
+     3. Матеріал — одне матове скло для всіх панелей: меню, сповіщення,
+        пошуку, карти. Ті самі заокруглення й та сама тінь. Скло без
+        backdrop-filter: під ним і так лише розмите світло, а живе
+        розмиття на кожному кадрі робило гортання на iPhone ривками.
+     4. Акцент — білий. Синій лише там, де він означає «ти» на карті. */
+  .art {
+    --glass-bg: rgba(120, 128, 145, .22);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .16);
+    --lift: 0 1.9em 3.8em -1.5em rgba(0, 0, 0, .85);
+    --r: 1.6em;
+    --r-sm: 1em;
+    --dim: rgba(245, 245, 247, .55);
+    position: relative; isolation: isolate;
+    aspect-ratio: 1 / 1; max-width: 100%;
+    container-type: inline-size;
+    display: grid; place-items: center;
+  }
+  .scene { font-size: calc(100cqw / 24); width: 21em; position: relative; }
+  /* Світло — сам постер, розмитий браузером. Ряд гортає сам iPhone як
+     звичайну прокрутку, тож розмиття малюється один раз, а не на
+     кожному кадрі. (Готові розмиті картинки пробували 09.11 — на iPhone
+     світло виходило з чіткою межею, тож повернулись до цього.) */
+  .art::before {
+    content: ""; position: absolute; inset: 12% 10%; z-index: -1;
+    border-radius: 50%;
+    background: var(--glow);
+    filter: blur(44px) saturate(1.5);
+    opacity: .7;
+  }
+  .glass {
+    background: var(--glass-bg);
+    box-shadow: var(--glass-edge), var(--lift);
+    border-radius: var(--r);
+  }
+  .ic { width: 1.25em; height: 1.25em; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ic.chev { width: .9em; height: .9em; stroke-width: 2.4; opacity: .7; margin-left: auto; }
+  /* Галочка обраного — однакова в меню й на місті. */
+  .check { position: relative; }
+  .check::before { content: ""; position: absolute; width: .7em; height: .36em; border: solid currentColor; border-width: 0 0 .13em .13em; transform: rotate(-45deg); }
+
+  /* 1. Місто: ті самі фото-картки, що у вступі застосунку. */
+  .cities { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6em; }
+  .city { position: relative; aspect-ratio: 3 / 5.2; border-radius: var(--r-sm); overflow: hidden; background: var(--raised) center / cover no-repeat; box-shadow: var(--lift); }
+  .city::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, .75)); }
+  .city span { position: absolute; z-index: 1; left: .7em; bottom: .65em; font-weight: 600; font-size: .95em; }
+  .city.on { box-shadow: 0 0 0 .16em var(--text), var(--lift); }
+  .city.on i { position: absolute; z-index: 1; top: .55em; right: .55em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--text); color: #000; }
+  .city.on i::before { left: .42em; top: .5em; }
+
+  /* 2. Категорія й дата: скляне меню, як у застосунку. Позаду визирає
+     батьківське меню з «Містом». */
+  .menu-wrap { padding-top: 2.6em; position: relative; }
+  .menu-back { position: absolute; top: 0; left: 6%; right: 6%; height: 6em; padding: .8em 1.3em; display: flex; align-items: flex-start; gap: .8em; color: var(--dim); }
+  .menu { position: relative; padding-bottom: .4em; }
+  .menu-head { display: flex; align-items: center; gap: .8em; padding: .75em 1.3em; font-weight: 600; font-size: 1.06em; }
+  .menu-head + .menu-item { border-top: .5px solid rgba(255, 255, 255, .14); }
+  .menu-item + .menu-head { border-top: .5px solid rgba(255, 255, 255, .14); margin-top: .3em; }
+  .menu-item { padding: .42em 1.3em .42em 2.9em; }
+  .menu-item.check::before { left: 1.3em; top: .95em; }
+
+  /* 3. Пошук: рядок пошуку з іменем, набраним із помилкою, і нижче
+     знахідки в різних містах. Збіг підсвічено білим, як у пошуку iOS. */
+  .search { display: flex; align-items: center; gap: .6em; height: 3em; padding: 0 1.1em; border-radius: 999px; }
+  .search .ic { color: var(--dim); }
+  .caret { width: 2px; height: 1.2em; margin-left: -.45em; background: #0a84ff; border-radius: 1px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .results { margin-top: .8em; padding: .35em 0; }
+  .result { display: grid; grid-template-columns: 2.9em 1fr; gap: .8em; align-items: center; padding: .55em 1.1em; }
+  .result + .result { border-top: .5px solid rgba(255, 255, 255, .14); margin-left: 4.8em; padding-left: 0; grid-template-columns: 1fr; }
+  .result + .result .thumb { display: none; }
+  .thumb { width: 2.9em; height: 2.9em; border-radius: .7em; background: url(/img/feed-standup.webp) 50% 88.4% / 173.6% auto no-repeat; }
+  .result b { font-weight: 600; }
+  .result .hit { color: var(--dim); }
+  .result small { display: block; font-size: .875em; color: var(--dim); margin-top: .1em; }
+
+  /* 4. Нагадування: два банери, як на заблокованому екрані, — свіже
+     «напередодні» і давніше «за тиждень». */
+  .note { display: grid; grid-template-columns: 2.9em 1fr; gap: .8em; align-items: center; padding: 1em 1.1em; }
+  .note img { width: 2.9em; height: 2.9em; border-radius: .7em; display: block; }
+  .note-top { display: flex; justify-content: space-between; gap: .5em; font-size: .9em; color: var(--dim); }
+  .note-top b { color: var(--text); font-weight: 600; font-size: 1.1em; }
+  .note-body { margin-top: .1em; }
+  .notes { display: grid; gap: .6em; }
+  /* Старіше сповіщення трохи притухле, як у списку на заблокованому екрані. */
+  .note.old { opacity: .6; }
+
+  /* 5. Маршрут, як у Картах: синя крапка — ти, пунктир пішого шляху,
+     на кінці постер події міткою, посередині час дороги. Карта — та
+     сама скляна панель, лише з тихою сіткою крапок замість вулиць. */
+  .route { width: 19em; position: relative; aspect-ratio: 330 / 320; overflow: hidden; background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.4px); background-size: 1.1em 1.1em; }
+  .route > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .me { position: absolute; left: 18%; top: 82%; width: 1.25em; height: 1.25em; margin: -.625em 0 0 -.625em; border-radius: 50%; background: #0a84ff; border: .22em solid #fff; box-shadow: 0 0 0 1em rgba(10, 132, 255, .18), 0 .25em .6em rgba(0, 0, 0, .5); }
+  .dest { position: absolute; left: 76%; top: 42%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: .35em; }
+  .dest .poster { width: 3.4em; height: 3.4em; border-radius: var(--r-sm); border: .19em solid #fff; background: url(/img/event.webp) no-repeat; background-size: calc(100% * 828 / 300) auto; background-position: 50% 26.8%; box-shadow: 0 .6em 1.5em rgba(0, 0, 0, .6); }
+  .dest small { font-size: .8em; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); white-space: nowrap; }
+  .eta { position: absolute; left: 42%; top: 58%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .45em; padding: .5em .9em; border-radius: 999px; font-size: .95em; font-weight: 600; white-space: nowrap; }
+  /* Капсула лежить на склі карти, тож скло тут щільніше, щоб читалось. */
+  .eta { --glass-bg: rgba(52, 52, 58, .85); }
+  .eta .ic { width: 1.1em; height: 1.1em; }
+
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
+  .final { text-align: center; padding-block: 110px 64px; }
+  .final h2 { font-size: clamp(46px, 7vw, 80px); line-height: 1; margin-bottom: 34px; font-weight: 800; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin-top: 90px; color: var(--gray); font-size: 13px; }
+  .foot a { color: var(--gray); text-decoration: none; }
+  .foot a:hover { color: var(--text); }
+
+  @media (max-width: 860px) {
+    .hero h1 { margin-top: 56px; }
+    .trio { --k: .43; --k: min(1, tan(atan2(100vw - 24px, 792px))); margin-top: 56px; }
+    .intro { padding-block: 90px 70px; }
+  }
+
+  /* Ледь помітна поява блоків: при прокрутці вони виринають на 24 точки
+     знизу й проявляються. Ховаються лише коли працює скрипт, тож без
+     нього все видно одразу. */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .cta { transition: none; }
+    .js .reveal { transform: none; transition: opacity .6s ease; }
+  }
 </style>
 </head>
 <body>
 
-<!--
-  GitHub Pages віддає цей файл на будь-яку адресу, якої немає на сайті.
-  Посилання на події (idemoapp.com/event/…) окремих сторінок не мають:
-  на iPhone з Idemo їх одразу відкриває застосунок (файл
-  .well-known/apple-app-site-association), а сюди потрапляють ті, в кого
-  застосунку ще немає, — їм кнопка App Store.
--->
-
-<header class="wrap nav">
-  <a class="brand" href="/"><img src="/icon.png" alt="">Idemo</a>
-  <a class="pill" href="https://apps.apple.com/app/id6831377926">Завантажити</a>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><img src="/icon.png" alt="">Idemo</a>
+      <a class="pill" href="https://apps.apple.com/app/id6831377926">Завантажити</a>
+    </nav>
+    <h1>Події для українців<span>у Польщі</span></h1>
+    <p>Концерти, стендап, кіно й театр — в одній стрічці.</p>
+    <a class="cta" href="https://apps.apple.com/app/id6831377926"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Завантажити в App Store</a>
+  </div>
+  <div class="trio" aria-hidden="true">
+    <div class="phone"><div class="device"><div class="device-frame"><img class="device-screen" src="/img/event-tina.webp" alt=""></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
+    <div class="phone mid"><div class="device"><div class="device-frame"><img class="device-screen" src="/img/feed-boombox.webp" alt=""></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
+    <div class="phone"><div class="device"><div class="device-frame"><img class="device-screen" src="/img/event-monatik.webp" alt=""></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
+  </div>
 </header>
 
-<main class="wrap doc">
+<main>
 
-<img src="/icon.png" alt="">
+  <div class="wrap"><hr class="rule"></div>
 
-<div id="event">
-  <h1>Ця подія — в застосунку Idemo</h1>
-  <p>
-    Якщо Idemo вже стоїть на вашому iPhone, відкрийте посилання ще раз —
-    подія відкриється в застосунку. Якщо ні — завантажте його:
-  </p>
-  <a class="btn light" href="https://apps.apple.com/app/id6831377926">Завантажити в App Store</a>
-</div>
+  <section class="intro wrap">
+    <p class="reveal">Трохи дому у твоєму місті. <span>Рідна мова зі сцени, улюблені артисти й свої люди поруч. Idemo збирає українські події Кракова, Варшави та Вроцлава в одному місці.</span></p>
+  </section>
 
-<div id="missing" hidden>
-  <h1>Такої сторінки немає</h1>
-  <p>Посилання застаріло або в ньому помилка.</p>
-  <a class="btn light" href="/">На головну</a>
-</div>
+  <div class="rail reveal">
+  <div class="track" id="track">
+
+    <article class="card">
+      <div class="art" style="--glow: url(/img/city-krakow.jpg) center / cover" aria-hidden="true">
+        <div class="scene cities">
+          <div class="city on" style="background-image:url(/img/city-krakow.jpg)"><i class="check"></i><span>Краків</span></div>
+          <div class="city" style="background-image:url(/img/city-warszawa.jpg)"><span>Варшава</span></div>
+          <div class="city" style="background-image:url(/img/city-wroclaw.jpg)"><span>Вроцлав</span></div>
+        </div>
+      </div>
+      <div class="card-text">
+        <h3>Твоє місто</h3>
+        <p>Краків, Варшава й Вроцлав. Далі буде.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art" style="--glow: url(/img/feed-standup.webp) 50% 31.5% / 111% auto no-repeat" aria-hidden="true">
+        <div class="scene menu-wrap">
+          <div class="menu-back glass">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.8"/><path d="M12 9.3V18"/><path d="M8 16.5c-2.2.4-3.5 1.1-3.5 1.9 0 1.2 3.4 2.1 7.5 2.1s7.5-.9 7.5-2.1c0-.8-1.3-1.5-3.5-1.9"/></svg>
+            Місто
+            <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <div class="menu glass">
+            <div class="menu-head">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+              Категорія
+              <svg class="ic chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+            </div>
+            <div class="menu-item">Концерти</div>
+            <div class="menu-item check">Стендап</div>
+            <div class="menu-head">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg>
+              Дата
+              <svg class="ic chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+            </div>
+            <div class="menu-item">Сьогодні</div>
+            <div class="menu-item check">Вихідні</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-text">
+        <h3>Тільки те, що цікаво</h3>
+        <p>Обираєш категорію й дату, і стрічка показує лише це.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art" style="--glow: url(/img/feed-standup.webp) 50% 98.3% / 111% auto no-repeat" aria-hidden="true">
+        <div class="scene">
+          <div class="search glass">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+            пінчук<span class="caret"></span>
+          </div>
+          <div class="results glass">
+            <div class="result">
+              <span class="thumb"></span>
+              <div><span class="hit">Бережко та </span><b>Пінчук</b><small>Краків · 26 листопада</small></div>
+            </div>
+            <div class="result">
+              <span class="thumb"></span>
+              <div><span class="hit">Бережко та </span><b>Пінчук</b><small>Варшава · 25 листопада</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-text">
+        <h3>Стеж за своїми артистами</h3>
+        <p>Знайди артиста й побач, коли він виступає у твоєму чи сусідньому місті.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art" style="--glow: url(/img/event.webp) 50% 26% / 111% auto no-repeat" aria-hidden="true">
+        <div class="scene notes">
+          <div class="note glass">
+            <img src="/icon.png" alt="">
+            <div>
+              <div class="note-top"><b>Завтра о 19:00</b><span>зараз</span></div>
+              <div class="note-body">Тіна Кароль · ICE Kraków</div>
+            </div>
+          </div>
+          <div class="note old glass">
+            <img src="/icon.png" alt="">
+            <div>
+              <div class="note-top"><b>Тиждень до події</b><span>10 лют.</span></div>
+              <div class="note-body">Тіна Кароль · 17 лютого</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-text">
+        <h3>Не пропусти</h3>
+        <p>Збережи подію сердечком, і Idemo нагадає за тиждень і напередодні.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="art" style="--glow: url(/img/event.webp) 50% 26% / 111% auto no-repeat" aria-hidden="true">
+        <div class="scene route glass">
+          <svg viewBox="0 0 330 320" aria-hidden="true">
+            <path d="M59 262 C112 262 120 214 152 192 S232 172 251 128" fill="none" stroke="rgba(10,132,255,.22)" stroke-width="16" stroke-linecap="round"/>
+            <path d="M59 262 C112 262 120 214 152 192 S232 172 251 128" fill="none" stroke="#0a84ff" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 15"/>
+          </svg>
+          <span class="me"></span>
+          <div class="dest"><span class="poster"></span><small>ICE Kraków</small></div>
+          <span class="eta glass"><svg class="ic" viewBox="0 0 24 24"><circle cx="13.5" cy="4.5" r="2"/><path d="M10 21l2-6 3 3v3M8.5 11.5L11 8l3 1 2 3 2.5 1M11 8l-1.5 5.5"/></svg>12 хв</span>
+        </div>
+      </div>
+      <div class="card-text">
+        <h3>Що поруч</h3>
+        <p>Усі події міста на карті — одразу видно, що відбувається поруч із тобою.</p>
+      </div>
+    </article>
+
+  </div>
+
+  </div>
+
+  <section class="final wrap">
+    <div class="reveal">
+    <h2>Ідемо?</h2>
+    <a class="cta" href="https://apps.apple.com/app/id6831377926"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Завантажити в App Store</a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Idemo</span>
+      <a href="/support.html">Підтримка</a>
+      <a href="/privacy.html">Політика конфіденційності</a>
+      <a href="/terms.html">Умови використання</a>
+    </div>
+  </section>
 
 </main>
 
-<footer class="wrap foot">
-  <span>© 2026 Idemo</span>
-  <a href="/support.html">Підтримка</a>
-  <a href="/privacy.html">Політика конфіденційності</a>
-  <a href="/terms.html">Умови використання</a>
-</footer>
-
 <script>
-  // Не посилання на подію — звичайне «не знайдено».
-  if (!location.pathname.startsWith('/event/')) {
-    document.getElementById('event').hidden = true;
-    document.getElementById('missing').hidden = false;
-  }
+  // Поява блоків: щойно блок на десяту частину заїхав в екран, він
+  // проявляється, і за ним більше не стежимо.
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Ряд карток туди-назад на звичайній горизонтальній прокрутці.
+  //
+  // Власний хід — 12 точок за секунду: до кінця ряду, потім назад до
+  // початку. За 60 точок до краю хід плавно сповільнюється, тож розворот
+  // мʼякий. Прокрутка вміє лише цілі точки, тому дробова частина йде в
+  // transform стрічки (менше точки), і рух лишається плавним.
+  //
+  // Пальцем, тачпадом і колесом ряд гортає сам браузер; мишею — скрипт,
+  // з інерцією. Поки людина гортає і ще чверть секунди після, власний хід
+  // стоїть, потім за секунду плавно рушає. Тим, хто вимкнув анімації в
+  // системі, ряд сам не рухається.
+  (function () {
+    var track = document.getElementById("track");
+    var rail = track.parentNode;
+
+    var SPEED = 0.012;              // точок за мс
+    var EASE = 60;                  // за скільки точок до краю сповільнюватись
+    var calm = matchMedia("(prefers-reduced-motion: reduce)");
+    var max = 0;                    // найбільша позиція прокрутки
+    var pos = 0, dir = 1;           // бажана позиція з дробом і напрямок
+    var whole = NaN;                // ціла позиція, яку скрипт записав останньою
+    var written = 0;                // що після цього показує scrollLeft
+    var shift = 0;                  // дробовий зсув стрічки через transform
+    var auto = 1, v = 0;            // розгін власного ходу; інерція миші
+    var touching = false, quietUntil = 0, mouse = null;
+
+    function setShift(f) {
+      if (Math.abs(f - shift) < 0.01) return;
+      shift = f;
+      track.style.transform = f ? "translate3d(" + (-f) + "px,0,0)" : "";
+    }
+    // На екранах з дробовими точками scrollLeft може повернути не рівно
+    // те, що записали, тому порівнюємо з тим, що записали, а зсув рахуємо
+    // від того, що повернулось.
+    function write() {
+      var w = Math.floor(pos);
+      if (w !== whole) { whole = w; rail.scrollLeft = w; written = rail.scrollLeft; }
+      setShift(pos - written);
+    }
+    function clamp() {
+      if (pos >= max) { pos = max; dir = -1; }
+      if (pos <= 0) { pos = 0; dir = 1; }
+    }
+    function measure() {
+      track.style.setProperty("--end", getComputedStyle(rail).paddingLeft);
+      max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      clamp(); whole = NaN; write();
+    }
+    measure();
+    addEventListener("resize", measure);
+
+    // Будь-яка прокрутка, якої не робив скрипт, — це людина (палець,
+    // інерція після нього, тачпад): беремо її позицію за свою.
+    function hold() { quietUntil = performance.now() + 250; }
+    function takeOver() { hold(); written = rail.scrollLeft; whole = NaN; pos = Math.min(max, Math.max(0, written)); setShift(0); }
+    rail.addEventListener("scroll", function () {
+      if (Math.abs(rail.scrollLeft - written) > 1) takeOver();
+    }, { passive: true });
+    rail.addEventListener("touchstart", function () { touching = true; setShift(0); pos = written; }, { passive: true });
+    function untouch() { touching = false; hold(); }
+    rail.addEventListener("touchend", untouch, { passive: true });
+    rail.addEventListener("touchcancel", untouch, { passive: true });
+
+    // Миша: тягнемо прокрутку самі, після відпускання — інерція.
+    track.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      mouse = { x: e.clientX, t: e.timeStamp };
+      v = 0;
+      track.setPointerCapture(e.pointerId);
+      track.classList.add("dragging");
+    });
+    track.addEventListener("pointermove", function (e) {
+      if (!mouse) return;
+      var dx = e.clientX - mouse.x, dt = Math.max(1, e.timeStamp - mouse.t);
+      pos -= dx; v = 0.8 * (dx / dt) + 0.2 * v;
+      mouse.x = e.clientX; mouse.t = e.timeStamp;
+      clamp(); write(); hold();
+    });
+    function release(e) {
+      if (!mouse) return;
+      if (e.timeStamp - mouse.t > 80) v = 0;
+      mouse = null;
+      track.classList.remove("dragging");
+    }
+    track.addEventListener("pointerup", release);
+    track.addEventListener("pointercancel", release);
+
+    var last = performance.now();
+    function frame(now) {
+      var dt = Math.min(64, now - last);
+      last = now;
+      // Подія scroll може запізнитись на кадр — перевіряємо й тут.
+      if (!mouse && Math.abs(rail.scrollLeft - written) > 1) takeOver();
+      if (touching || mouse || now < quietUntil) {
+        auto = 0;
+      } else {
+        auto = Math.min(1, auto + dt / 1000);
+        if (v) {
+          pos -= v * dt;
+          v *= Math.pow(0.95, dt / 16);
+          if (Math.abs(v) < 0.001) v = 0;
+        }
+        if (!calm.matches && max > 0) {
+          var edge = dir > 0 ? max - pos : pos;
+          var ease = 0.3 + 0.7 * Math.min(1, edge / EASE);
+          pos += dir * SPEED * auto * ease * dt;
+        }
+        clamp(); write();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 </script>
 
 </body>
