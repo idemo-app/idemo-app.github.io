@@ -285,9 +285,36 @@
     .cta { transition: none; }
     .js .reveal { transform: none; transition: opacity .6s ease; }
   }
+
+  /* ЛИШЕ В 404.html (не з головної): підказка для вбудованих браузерів
+     Instagram / Facebook / Messenger / Threads. Там iOS не віддає посилання
+     застосунку, тож людина з Idemo бачить сайт замість події. */
+  .inapp { position: relative; margin: 12px 16px 0; padding: 14px 52px 14px 16px; border-radius: 18px;
+    background: var(--raised); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); color: var(--text);
+    font-size: 15px; line-height: 1.4; }
+  .inapp b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .inapp span { color: var(--soft); }
+  .inapp .dots { display: inline-block; padding: 0 6px; border-radius: 6px; background: rgba(255, 255, 255, .14); color: var(--text); font-weight: 700; letter-spacing: 1px; }
+  .inapp svg { position: absolute; top: 12px; right: 14px; width: 26px; height: 26px; color: var(--text); animation: inapp-nudge 1.6s ease-in-out infinite; }
+  @keyframes inapp-nudge { 50% { transform: translate(3px, -3px); } }
+  @media (prefers-reduced-motion: reduce) { .inapp svg { animation: none; } }
 </style>
 </head>
 <body>
+
+<!-- ЛИШЕ В 404.html: при синхронізації з index.html повернути цей блок і стилі .inapp. -->
+<div class="inapp" id="inapp" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  <b>Уже маєте Idemo?</b>
+  <span>Натисніть <span class="dots">⋯</span> угорі праворуч → «Відкрити в зовнішньому браузері», і подія відкриється в застосунку.</span>
+</div>
+<script>
+  // Instagram, Facebook (FBAN/FBAV/FB_IAB), Messenger, Threads (Barcelona).
+  // WhatsApp, Telegram, Viber перевірено 30.11 — відкривають Idemo самі.
+  if (location.pathname.startsWith('/event/') && /Instagram|FBAN|FBAV|FB_IAB|Messenger|Barcelona/i.test(navigator.userAgent)) {
+    document.getElementById('inapp').hidden = false;
+  }
+</script>
 
 <header class="hero">
   <div class="wrap">
