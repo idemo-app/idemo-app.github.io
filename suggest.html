@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запропонувати подію — Idemo</title>
+<meta name="description" content="Організовуєте українську подію в Польщі? Напишіть нам — додамо її в Idemo.">
+<meta name="apple-itunes-app" content="app-id=6831377926">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="/"><img src="/icon.png" alt="">Idemo</a>
+  <a class="pill" href="https://apps.apple.com/app/id6831377926">Завантажити</a>
+</header>
+
+<!-- Той самий зміст, що й у розмові «Запропонувати подію» в застосунку
+     (mobile/app/suggest.tsx): пропозиції йдуть листом, без форми. -->
+<main class="wrap doc">
+  <h1>Запропонувати подію</h1>
+  <p class="lead">Організовуєте українську подію в Польщі? Напишіть нам листом — додамо її в Idemo.</p>
+
+  <div class="cards">
+    <section class="card">
+      <h2>Що написати в листі</h2>
+      <ul>
+        <li><b>Назва</b> події</li>
+        <li><b>Місто</b> — можна кілька</li>
+        <li><b>Коли</b> — дата й час; якщо днів кілька, перелічіть усі</li>
+        <li><b>Де</b> — назва місця й адреса</li>
+        <li><b>Квитки</b> — посилання на квитки чи реєстрацію, якщо є</li>
+        <li><b>Організатор</b> — назва, яку побачать на сторінці події</li>
+        <li><b>Опис</b> — опублікуємо так, як ви напишете</li>
+        <li><b>Соцмережа</b> — посилання на Instagram, Facebook чи Telegram, якщо хочете, щоб воно було на сторінці події</li>
+      </ul>
+      <p>Постер можна одразу додати до листа — або домовимося про нього у відповіді.</p>
+      <!-- Без mailto і без Gmail-посилань (08.12.2026): у людей пошта в
+           браузері, mailto там нічого не відкриває, а посилання на Gmail у
+           Chrome скачувало порожній файл. Адреса текстом і копіювання. -->
+      <p class="mail">idemo.contact@gmail.com</p>
+      <button class="btn light copy" type="button" data-copy="idemo.contact@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span>Скопіювати адресу</span></button>
+    </section>
+  </div>
+
+  <p class="note">Відповімо якнайшвидше на ту адресу, з якої напишете.</p>
+
+</main>
+
+<script src="/copy.js"></script>
+
+<footer class="wrap foot">
+  <span>© 2026 Idemo</span>
+  <a href="/suggest.html" aria-current="page">Запропонувати подію</a>
+  <a href="/support.html">Підтримка</a>
+  <a href="/privacy.html">Політика конфіденційності</a>
+  <a href="/terms.html">Умови використання</a>
+</footer>
+
+</body>
+</html>
